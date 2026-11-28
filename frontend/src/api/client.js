@@ -29,7 +29,9 @@ async function request(path, { method = 'GET', body, headers = {}, isForm = fals
   if (token) finalHeaders.Authorization = `Bearer ${token}`;
   if (body && !isForm) finalHeaders['Content-Type'] = 'application/json';
 
-  const res = await fetch(path, {
+  const API_URL = import.meta.env.VITE_API_URL || '';
+
+const res = await fetch(`${API_URL}${path}`, {
     method,
     headers: finalHeaders,
     body: isForm ? body : body ? JSON.stringify(body) : undefined,
